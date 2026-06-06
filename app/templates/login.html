@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="dark">
+  <title>DNS Manager - Login</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-bg">
+<div class="login-card">
+  <h1 class="login-title">DNS Manager</h1>
+  <p class="login-subtitle">Sign in to continue</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if dev_mode %}
+  <form method="post" action="/dev-login">
+    <input type="text" name="username" placeholder="Username" required style="display:block;width:100%;margin-bottom:0.5rem;padding:0.5rem;box-sizing:border-box;">
+    <input type="password" name="password" placeholder="Password" required style="display:block;width:100%;margin-bottom:1rem;padding:0.5rem;box-sizing:border-box;">
+    <button type="submit" class="btn btn-primary" style="display:block;width:100%;text-align:center;">Sign in</button>
+  </form>
+  <p style="text-align:center;color:#888;font-size:0.8rem;margin-top:0.5rem;">Dev mode</p>
+  {% else %}
+  <a href="/login" class="ms-signin-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21">
+      <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+      <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+      <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+      <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+    </svg>
+    Sign in with Microsoft
+  </a>
+  {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}DNS Manager{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-brand">DNS Manager</a>
+    <div class="nav-links">
+      <a href="/"{% if active_page == 'dns' %} class="nav-active"{% endif %}>DNS Records</a>
+    </div>
+    <span class="nav-right">
+      <span class="nav-user">{{ user.username if user else '' }}</span>
+      {% if user and user.is_admin %}<span class="badge badge-admin">Admin</span>{% endif %}
+      <span class="nav-sep">|</span>
+      <form method="post" action="/logout" class="nav-logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="nav-logout-btn">Logout</button>
+      </form>
+    </span>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
